@@ -4,7 +4,7 @@ Web prediktif sederhana untuk memprediksi keberhasilan Usaha Mikro Kecil Menenga
 
 ## 📋 Tentang Proyek
 
-- **Kelompok**: Kelompok 6, Mata Kuliah Machine Learning
+- **Kelompok**: Kelompok 2, Mata Kuliah Machine Learning
 - **Topik**: Prediksi keberhasilan UMKM
 - **Dataset**: `data/umkm_success_prediction_with_success.csv` (250 baris, 13 kolom)
 - **Target**: `Success` (0=Tidak Sukses, 1=Sukses) - tidak seimbang (75.2% vs 24.8%)
@@ -110,10 +110,12 @@ Aplikasi dapat dideploy ke:
 - **Render.com** atau **PythonAnywhere** dengan perintah `gunicorn app:app`
 - **Hugging Face Spaces** untuk sharing interaktif
 
-## Anggota Kelompok
+## Anggota Kelompok 2
 
-- **Nama**: [Nama anggota Kelompok 6]
-- **NPM**: [NPM masing-masing]
+- Achmad Naufal Arifin
+- Umi Afrida Lestari
+- Adila Putri Anjani
+- Khoirunnisa Dwi Saputri
 
 ## 📜 Lisensi
 
