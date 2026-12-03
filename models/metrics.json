@@ -1,0 +1,72 @@
+{
+  "dataset_rows": 250,
+  "dataset_columns": 13,
+  "positive_percent": 24.8,
+  "missing_count": 0,
+  "model_terpilih": "Logistic Regression",
+  "f1_score": 0.9167,
+  "recall": 0.9167,
+  "precision": 0.9167,
+  "roc_auc": 0.9803,
+  "pr_auc": 0.8415,
+  "threshold": 0.7673,
+  "mean_cv_f1": 0.7915,
+  "std_cv_f1": 0.0905,
+  "confusion_matrix": {
+    "tn": 37,
+    "fp": 1,
+    "fn": 1,
+    "tp": 11
+  },
+  "support": {
+    "neg": 38,
+    "pos": 12
+  },
+  "feature_names": [
+    "Initial_Capital",
+    "Financial_Record_Keeping",
+    "Internet_Usage",
+    "Business_Plan",
+    "Partnership",
+    "Parent_Business_Experience",
+    "Owner_Gender",
+    "Education",
+    "Marketing_Effort",
+    "Professional_Advice",
+    "Age",
+    "Industry_Experience"
+  ],
+  "confusion_matrix_image": "confusion_matrix.png",
+  "roc_curve_image": "roc_curve.png",
+  "feature_count": 12,
+  "model_comparison": [
+    {
+      "name": "Logistic Regression",
+      "f1": 0.9167,
+      "recall": 0.9167,
+      "precision": 0.9167,
+      "roc_auc": 0.9803
+    },
+    {
+      "name": "Random Forest",
+      "f1": 0.8,
+      "recall": 0.8333,
+      "precision": 0.7692,
+      "roc_auc": 0.9386
+    },
+    {
+      "name": "Gradient Boosting",
+      "f1": 0.7407,
+      "recall": 0.8333,
+      "precision": 0.6667,
+      "roc_auc": 0.9167
+    },
+    {
+      "name": "SVM",
+      "f1": 0.7,
+      "recall": 0.5833,
+      "precision": 0.875,
+      "roc_auc": 0.8925
+    }
+  ]
+}

@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f4ebd9">
+  <title>Verdeo UMKM - Prediksi Keberhasilan UMKM</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --cream:#f4ebd9; --sand:#e8d8ba; --olive:#6a7a47; --terra:#b8613c;
+      --ink:#3d3b2a; --muted:#6f6b55; --card:#fbf6ea; --line:#d9c9a8;
+      --onc:#f6efdc; --foot:#8b7d5e;
+      --radius-blob:58% 42% 52% 48% / 46% 58% 42% 54%;
+      --radius-card:28px 60px 28px 60px / 28px 40px 28px 40px;
+      --shadow:0 8px 30px rgba(61,59,42,.08);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --cream:#1c1e16; --sand:#262a1d; --olive:#3f4b2a; --terra:#8a4a2e;
+        --ink:#efe8d8; --muted:#b3ad98; --card:#262a1e; --line:#3a3f2c;
+        --onc:#2f3322; --foot:#2f3322;
+        --shadow:0 8px 30px rgba(0,0,0,.25);
+      }
+    }
+    [data-theme="dark"] {
+      --cream:#1c1e16; --sand:#262a1d; --olive:#3f4b2a; --terra:#8a4a2e;
+      --ink:#efe8d8; --muted:#b3ad98; --card:#262a1e; --line:#3a3f2c;
+      --onc:#2f3322; --foot:#2f3322;
+      --shadow:0 8px 30px rgba(0,0,0,.25);
+    }
+    [data-theme="light"] {
+      --cream:#f4ebd9; --sand:#e8d8ba; --olive:#6a7a47; --terra:#b8613c;
+      --ink:#3d3b2a; --muted:#6f6b55; --card:#fbf6ea; --line:#d9c9a8;
+      --onc:#f6efdc; --foot:#8b7d5e;
+      --shadow:0 8px 30px rgba(61,59,42,.08);
+    }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{font-family:'Jost',sans-serif;background:var(--cream);color:var(--ink);line-height:1.65;overflow-x:hidden}
+    img{max-width:100%;display:block}
+    a{color:inherit;text-decoration:none}
+    h1,h2,h3,.serif{font-family:'Cormorant Garamond',serif;font-weight:600;line-height:1.15}
+    h1 em,h2 em{font-style:italic;font-weight:500;color:var(--terra)}
+    .container{width:min(1140px,calc(100% - 48px));margin-inline:auto}
+    .eyebrow{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+    .section{padding:88px 0;position:relative}
+    .section-title{font-size:clamp(2rem,4vw,3.2rem);margin-bottom:14px}
+    .section-lead{color:var(--muted);max-width:640px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 28px;border-radius:30px;border:1.5px solid transparent;font:500 11px/1 'Jost',sans-serif;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;transition:.25s ease}
+    .btn:hover{transform:translateY(-1px)}
+    .btn:focus-visible{outline:3px solid var(--terra);outline-offset:3px}
+    .btn-primary{background:var(--olive);color:#f6efdc}
+    .btn-primary:hover{filter:brightness(1.08)}
+    .btn-terra{background:var(--terra);color:#fff7ef}
+    .btn-terra:hover{filter:brightness(1.05)}
+    .btn-ghost{background:transparent;border-color:var(--line);color:var(--ink)}
+    .wave{display:block;width:100%;height:72px;line-height:0}
+    .wave svg{width:100%;height:100%;display:block}
+
+    /* Nav */
+    .nav{position:sticky;top:0;z-index:100;background:color-mix(in srgb,var(--cream) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+    .nav-inner{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:76px}
+    .brand{display:flex;align-items:center;gap:10px;font-family:'Cormorant Garamond',serif;font-size:1.9rem;font-weight:600}
+    .brand-mark{width:42px;height:52px;border:1.5px solid var(--olive);border-radius:50% 50% 50% 50%/60% 60% 40% 40%;display:grid;place-items:center;color:var(--olive);flex:none}
+    .nav-links{display:flex;gap:22px;list-style:none}
+    .nav-links a{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+    .nav-links a:hover{color:var(--ink)}
+    .nav-actions{display:flex;gap:10px;align-items:center}
+    .theme-btn{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;display:grid;place-items:center}
+    .theme-btn:focus-visible{outline:3px solid var(--terra);outline-offset:2px}
+
+    /* Hero */
+    .hero{padding:72px 0 40px}
+    .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+    .hero h1{font-size:clamp(2.8rem,6vw,5rem);margin-bottom:20px;max-width:11ch}
+    .hero p{font-size:1.08rem;color:var(--muted);max-width:560px;margin-bottom:28px}
+    .hero-btns{display:flex;gap:12px;flex-wrap:wrap}
+    .hero-visual{position:relative;min-height:420px;display:grid;place-items:center}
+    .blob{position:absolute;inset:5% 8%;background:color-mix(in srgb,var(--sand) 72%,var(--cream));border-radius:var(--radius-blob)}
+    .hero-visual svg{position:relative;width:min(100%,420px);height:auto}
+    .hero-note{margin-top:22px;font-size:.88rem;color:var(--muted);display:flex;gap:10px;align-items:center}
+    .hero-note span{width:28px;height:1px;background:var(--line)}
+
+    /* Feature (olive) */
+    .section-olive{background:var(--olive);color:#f6efdc}
+    .section-olive .eyebrow,.section-olive .section-lead{color:rgba(246,239,220,.78)}
+    .section-olive .section-title em{color:#f0d7c3}
+    .feature-grid{display:grid;grid-template-columns:repeat(4,1fr);margin-top:42px;border-top:1px solid rgba(246,239,220,.2);border-bottom:1px solid rgba(246,239,220,.2)}
+    .feature{padding:28px 24px}
+    .feature+.feature{border-left:1px solid rgba(246,239,220,.2)}
+    .feature-icon{width:34px;height:34px;margin-bottom:18px;color:#f6efdc}
+    .feature h3{font-size:1.7rem;margin-bottom:8px;font-weight:500}
+    .feature p{font-size:.94rem;color:rgba(246,239,220,.8);line-height:1.7}
+
+    /* Predict */
+    .predict-grid{display:grid;grid-template-columns:1fr .95fr;gap:32px;margin-top:38px;align-items:start}
+    .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius-card);box-shadow:var(--shadow)}
+    .form-card{padding:30px}
+    .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    .field label{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+    .field input,.field select{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--cream);color:var(--ink);font:400 .96rem/1.2 'Jost',sans-serif}
+    .field input:focus,.field select:focus{outline:2px solid color-mix(in srgb,var(--olive) 45%,transparent);border-color:var(--olive)}
+    .field .hint{font-size:.76rem;color:var(--muted);margin-top:6px}
+    .form-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+    .result-card{padding:30px;position:sticky;top:100px}
+    .result-status{font-size:clamp(1.8rem,3vw,2.6rem);margin:4px 0 6px}
+    .result-status.good{color:var(--olive)}
+    .result-status.bad{color:var(--terra)}
+    .gauge-wrap{display:grid;place-items:center;margin:18px 0 8px}
+    .gauge{width:220px;max-width:100%}
+    .gauge-bg{stroke:var(--line);stroke-width:12;fill:none}
+    .gauge-fg{stroke:var(--terra);stroke-width:12;fill:none;stroke-linecap:round;transform:rotate(-90deg);transform-origin:110px 110px;transition:stroke-dashoffset .7s ease,stroke .3s ease}
+    .gauge-text{font-family:'Cormorant Garamond',serif;font-size:2.4rem;font-weight:600;fill:var(--ink)}
+    .gauge-sub{font-family:'Jost',sans-serif;font-size:11px;letter-spacing:.12em;text-transform:uppercase;fill:var(--muted)}
+    .result-meta{display:flex;justify-content:space-between;gap:12px;font-size:.84rem;color:var(--muted);padding:10px 0 18px;border-bottom:1px solid var(--line)}
+    .factors{margin-top:18px}
+    .factors h4{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:12px;font-family:'Jost',sans-serif;font-weight:500}
+    .factor{margin-bottom:12px}
+    .factor-top{display:flex;justify-content:space-between;gap:10px;font-size:.88rem;margin-bottom:5px}
+    .factor-name{color:var(--ink)}
+    .factor-val{color:var(--muted);white-space:nowrap}
+    .bar{height:8px;background:color-mix(in srgb,var(--line) 55%,transparent);border-radius:99px;overflow:hidden}
+    .bar>span{display:block;height:100%;border-radius:99px;background:var(--olive);width:0;transition:width .6s ease}
+    .bar>span.neg{background:var(--terra)}
+    .disclaimer-box{margin-top:20px;padding:14px 16px;border-radius:14px;background:color-mix(in srgb,var(--sand) 35%,transparent);color:var(--muted);font-size:.84rem}
+
+    /* Dataset (sand) */
+    .section-sand{background:var(--sand)}
+    .stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:36px}
+    .stat{background:var(--card);border:1px solid var(--line);border-radius:50% 50% 48% 52%/55% 55% 45% 45%;min-height:170px;padding:28px 20px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+    .stat-num{font-family:'Cormorant Garamond',serif;font-size:3rem;line-height:1;color:var(--olive);margin-bottom:6px}
+    .stat-label{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+
+    /* Flow */
+    .flow{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:42px;position:relative}
+    .flow::before{content:"";position:absolute;top:44px;left:10%;right:10%;height:1px;background:var(--line)}
+    .step{text-align:center;position:relative}
+    .step-circle{width:88px;height:88px;border-radius:50%;border:1px solid var(--line);background:var(--card);margin:0 auto 14px;display:grid;place-items:center;font-family:'Cormorant Garamond',serif;font-size:1.6rem;color:var(--olive);position:relative;z-index:1}
+    .step h3{font-size:1.35rem;margin-bottom:4px;font-weight:500}
+    .step p{font-size:.84rem;color:var(--muted);padding:0 8px}
+
+    /* Performance */
+    .perf-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:28px;margin-top:34px;align-items:start}
+    .table-wrap{overflow:auto}
+    table{width:100%;border-collapse:collapse;font-size:.93rem}
+    th,td{padding:13px 10px;text-align:left;border-bottom:1px solid var(--line)}
+    th{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:500}
+    tr.selected td{color:var(--olive);font-weight:500}
+    .model-note{margin-top:14px;color:var(--muted);font-size:.88rem}
+    .chart-card{padding:20px}
+    .chart-card h3{font-size:1.4rem;margin-bottom:12px;font-weight:500}
+    .chart-card img{width:100%;border-radius:14px;border:1px solid var(--line);background:#fff}
+    .chart-card+.chart-card{margin-top:16px}
+
+    /* Closing (terra) */
+    .section-terra{background:var(--terra);color:#fff7ef}
+    .section-terra .eyebrow,.section-terra .section-lead,.section-terra p{color:rgba(255,247,239,.85)}
+    .closing-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:30px;align-items:end}
+    .members{list-style:none;margin-top:18px;display:grid;gap:8px}
+    .members li{padding-left:18px;position:relative;color:rgba(255,247,239,.9)}
+    .members li::before{content:"";width:8px;height:8px;border:1px solid rgba(255,247,239,.7);border-radius:50%;position:absolute;left:0;top:.55em}
+    .source-box{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);padding:22px;border-radius:22px}
+    .source-box a{color:#fff7ef;text-decoration:underline;text-underline-offset:3px}
+
+    /* Footer */
+    .footer{background:#2a2d22;color:rgba(246,239,220,.78);padding:28px 0;font-size:.88rem}
+    @media (prefers-color-scheme: dark){.footer{background:#14160f}}
+    [data-theme="dark"] .footer{background:#14160f}
+    .footer-inner{display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap}
+    .footer small{color:rgba(246,239,220,.58)}
+
+    @media (max-width: 980px){
+      .hero-grid,.predict-grid,.perf-grid,.closing-grid{grid-template-columns:1fr}
+      .feature-grid{grid-template-columns:repeat(2,1fr)}
+      .feature:nth-child(3){border-left:none;border-top:1px solid rgba(246,239,220,.2)}
+      .feature:nth-child(4){border-top:1px solid rgba(246,239,220,.2)}
+      .result-card{position:static}
+      .flow{grid-template-columns:repeat(3,1fr)}
+      .flow::before{display:none}
+    }
+    @media (max-width: 720px){
+      .nav-links{display:none}
+      .section{padding:68px 0}
+      .hero{padding-top:48px}
+      .hero h1{max-width:12ch}
+      .form-grid,.stats-grid,.feature-grid,.flow{grid-template-columns:1fr}
+      .feature+.feature{border-left:none;border-top:1px solid rgba(246,239,220,.2)}
+      .stat{min-height:150px;border-radius:40px}
+      .nav-actions .btn-primary{padding:12px 18px}
+    }
+    @media (prefers-reduced-motion: reduce){
+      html{scroll-behavior:auto}
+      *,*::before,*::after{transition:none !important;animation:none !important}
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="#top" aria-label="Verdeo UMKM">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="22" height="28" viewBox="0 0 24 30" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 28V12"/><path d="M12 20c-4 0-8-2.5-8-7 4 0 8 2.5 8 7Z"/><path d="M12 15c3.5 0 7-2 7-6-3.5 0-7 2-7 6Z"/></svg>
+        </span>
+        <span>Verdeo <span style="color:var(--terra)">UMKM</span></span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#prediksi">Prediksi</a></li>
+        <li><a href="#fitur">Fitur</a></li>
+        <li><a href="#dataset">Dataset</a></li>
+        <li><a href="#alur">Alur</a></li>
+        <li><a href="#model">Model</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="theme-btn" id="themeToggle" type="button" aria-label="Ganti tema" title="Ganti tema">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M4.22 4.22l1.77 1.77M17.95 17.95l1.83 1.83M2 12h2.5M19.5 12H22M4.22 19.78l1.77-1.77M17.95 6.05l1.83-1.83"/></svg>
+        </button>
+        <a class="btn btn-primary" href="#prediksi">Coba prediksi</a>
+      </div>
+    </div>
+  </nav>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <p class="eyebrow">Machine Learning / Kelompok 6</p>
+          <h1>Menilai peluang <em>keberhasilan</em> usaha kecil.</h1>
+          <p>Web prediktif untuk membantu melihat potensi keberhasilan UMKM dari profil pemilik, kesiapan usaha, dan strategi pemasaran. Hasilnya adalah estimasi statistik, bukan jaminan.</p>
+          <div class="hero-btns">
+            <a class="btn btn-terra" href="#prediksi">Hitung prediksi</a>
+            <a class="btn btn-ghost" href="#model">Lihat performa model</a>
+          </div>
+          <div class="hero-note"><span></span>Data 250 UMKM, 12 fitur, model Logistic Regression.</div>
+        </div>
+        <div class="hero-visual" aria-hidden="true">
+          <div class="blob"></div>
+          <svg viewBox="0 0 360 420" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M85 335C85 290 115 260 150 250C170 215 205 205 235 220C260 200 300 210 305 245C330 255 345 290 330 320C315 355 270 365 240 350C215 372 165 372 140 355C110 360 85 350 85 335Z" fill="color-mix(in srgb,var(--cream) 70%,white)" stroke="var(--line)"/>
+            <path d="M178 322V170" stroke="var(--olive)" stroke-width="4" stroke-linecap="round"/>
+            <path d="M178 250C140 246 118 224 120 196C148 198 170 218 178 242" fill="color-mix(in srgb,var(--olive) 22%,var(--cream))" stroke="var(--olive)" stroke-width="3"/>
+            <path d="M178 218C208 214 232 192 234 164C204 166 184 186 178 210" fill="color-mix(in srgb,var(--olive) 30%,var(--cream))" stroke="var(--olive)" stroke-width="3"/>
+            <path d="M178 185C160 170 155 148 162 128C178 138 188 156 186 176" fill="color-mix(in srgb,var(--olive) 18%,var(--cream))" stroke="var(--olive)" stroke-width="3"/>
+            <path d="M132 322H224L214 372H142L132 322Z" fill="color-mix(in srgb,var(--terra) 75%,#fff)" stroke="color-mix(in srgb,var(--terra) 70%,#000)" stroke-width="3"/>
+            <ellipse cx="178" cy="322" rx="46" ry="10" fill="color-mix(in srgb,var(--terra) 65%,#fff)" stroke="color-mix(in srgb,var(--terra) 70%,#000)" stroke-width="3"/>
+            <path d="M145 350H211" stroke="rgba(255,247,239,.55)" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <div class="wave" aria-hidden="true"><svg viewBox="0 0 1440 72" preserveAspectRatio="none"><path fill="var(--olive)" d="M0,32 C180,72 360,0 540,24 C720,48 900,80 1080,56 C1260,32 1360,16 1440,24 L1440,72 L0,72 Z"/></svg></div>
+
+    <section class="section section-olive" id="fitur">
+      <div class="container">
+        <p class="eyebrow">Fitur utama</p>
+        <h2 class="section-title">Faktor yang <em>dibaca</em> model.</h2>
+        <p class="section-lead">Model mempelajari pola dari 12 atribut UMKM. Empat kelompok di bawah merangkum sinyal yang paling memengaruhi peluang keberhasilan.</p>
+        <div class="feature-grid">
+          <article class="feature">
+            <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="7" r="3.5"/><path d="M4 20c0-4 3.5-7 8-7s8 3 8 7"/></svg>
+            <h3>Profil pemilik</h3>
+            <p>Usia, pendidikan, dan latar belakang pemilik usaha membentuk fondasi pengambilan keputusan.</p>
+          </article>
+          <article class="feature">
+            <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 19h16M7 16V8m5 8V5m5 11v-7"/></svg>
+            <h3>Pengalaman</h3>
+            <p>Pengalaman industri dan pengalaman usaha orang tua memberi konteks praktik lapangan.</p>
+          </article>
+          <article class="feature">
+            <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 3h7l5 5v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M14 3v5h5M9 14h6M9 17h4"/></svg>
+            <h3>Kesiapan usaha</h3>
+            <p>Modal awal, rencana bisnis, dan pencatatan keuangan menunjukkan kesiapan operasional.</p>
+          </article>
+          <article class="feature">
+            <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 4 5.8 4 9s-1.5 6.3-4 9c-2.5-2.7-4-5.8-4-9s1.5-6.3 4-9Z"/></svg>
+            <h3>Pemasaran dan jaringan</h3>
+            <p>Penggunaan internet, kemitraan, upaya pemasaran, dan saran profesional memperluas peluang.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <div class="wave" aria-hidden="true"><svg viewBox="0 0 1440 72" preserveAspectRatio="none"><path fill="var(--cream)" d="M0,24 C160,64 320,64 480,40 C640,16 800,0 960,16 C1120,32 1280,56 1440,40 L1440,72 L0,72 Z"/></svg></div>
+    <section class="section" id="prediksi">
+      <div class="container">
+        <p class="eyebrow">Prediksi</p>
+        <h2 class="section-title">Coba <em>profil</em> UMKM Anda.</h2>
+        <p class="section-lead">Isi 12 atribut di bawah ini. Model akan menghitung probabilitas keberhasilan dan menampilkan faktor yang paling berpengaruh.</p>
+        <div class="predict-grid">
+          <div class="card form-card">
+            <form id="predictForm" novalidate>
+              <div class="form-grid">
+                <div class="field"><label for="Age">Usia pemilik</label><input id="Age" name="Age" type="number" min="18" max="60" value="35" required><div class="hint">18-60 tahun</div></div>
+                <div class="field"><label for="Industry_Experience">Pengalaman industri</label><input id="Industry_Experience" name="Industry_Experience" type="number" min="0" max="20" value="5" required><div class="hint">0-20 tahun</div></div>
+                <div class="field"><label for="Education">Pendidikan</label><select id="Education" name="Education"><option value="1">1 - SD/Sederajat</option><option value="2">2 - SMP/Sederajat</option><option value="3" selected>3 - SMA/SMK</option><option value="4">4 - Diploma</option><option value="5">5 - S1/Pascasarjana</option></select><div class="hint">Asumsi label tingkat pendidikan</div></div>
+                <div class="field"><label for="Owner_Gender">Gender pemilik</label><select id="Owner_Gender" name="Owner_Gender"><option value="1" selected>1 - Laki-laki</option><option value="0">0 - Perempuan</option></select><div class="hint">Asumsi encoding dataset</div></div>
+                <div class="field"><label for="Initial_Capital">Modal awal</label><select id="Initial_Capital" name="Initial_Capital"><option value="1" selected>1 - Ada</option><option value="0">0 - Tidak ada</option></select></div>
+                <div class="field"><label for="Financial_Record_Keeping">Pencatatan keuangan</label><select id="Financial_Record_Keeping" name="Financial_Record_Keeping"><option value="1" selected>1 - Ada</option><option value="0">0 - Tidak ada</option></select></div>
+                <div class="field"><label for="Internet_Usage">Penggunaan internet</label><select id="Internet_Usage" name="Internet_Usage"><option value="1" selected>1 - Ya</option><option value="0">0 - Tidak</option></select></div>
+                <div class="field"><label for="Business_Plan">Rencana bisnis</label><select id="Business_Plan" name="Business_Plan"><option value="1" selected>1 - Ada</option><option value="0">0 - Tidak ada</option></select></div>
+                <div class="field"><label for="Marketing_Effort">Upaya pemasaran</label><select id="Marketing_Effort" name="Marketing_Effort">{% for i in range(1,8) %}<option value="{{i}}" {% if i==4 %}selected{% endif %}>{{i}}{% if i==1 %} - Sangat rendah{% elif i==7 %} - Sangat tinggi{% endif %}</option>{% endfor %}</select><div class="hint">Skala 1-7</div></div>
+                <div class="field"><label for="Partnership">Kemitraan</label><select id="Partnership" name="Partnership"><option value="1">1 - Ada</option><option value="0" selected>0 - Tidak ada</option></select></div>
+                <div class="field"><label for="Parent_Business_Experience">Pengalaman bisnis orang tua</label><select id="Parent_Business_Experience" name="Parent_Business_Experience"><option value="1">1 - Ada</option><option value="0" selected>0 - Tidak ada</option></select></div>
+                <div class="field"><label for="Professional_Advice">Saran profesional</label><select id="Professional_Advice" name="Professional_Advice">{% for i in range(1,8) %}<option value="{{i}}" {% if i==4 %}selected{% endif %}>{{i}}{% if i==1 %} - Tidak pernah{% elif i==7 %} - Sangat sering{% endif %}</option>{% endfor %}</select><div class="hint">Skala 1-7</div></div>
+              </div>
+              <div class="form-actions">
+                <button class="btn btn-terra" type="submit" id="predictBtn">Hitung prediksi</button>
+                <button class="btn btn-ghost" type="button" id="resetBtn">Atur ulang</button>
+              </div>
+            </form>
+          </div>
+
+          <aside class="card result-card" aria-live="polite">
+            <p class="eyebrow">Hasil prediksi</p>
+            <div id="resultStatus" class="result-status">Belum dihitung</div>
+            <p id="resultDesc" class="section-lead" style="font-size:.95rem">Isi formulir dan tekan "Hitung prediksi" untuk melihat estimasi model.</p>
+            <div class="gauge-wrap">
+              <svg class="gauge" viewBox="0 0 220 220" role="img" aria-label="Gauge probabilitas keberhasilan">
+                <circle class="gauge-bg" cx="110" cy="110" r="88"></circle>
+                <circle class="gauge-fg" id="gaugeFg" cx="110" cy="110" r="88" stroke-dasharray="552.92" stroke-dashoffset="552.92"></circle>
+                <text x="110" y="106" text-anchor="middle" class="gauge-text" id="gaugeText">0%</text>
+                <text x="110" y="128" text-anchor="middle" class="gauge-sub">probabilitas</text>
+              </svg>
+            </div>
+            <div class="result-meta">
+              <span>Threshold: <strong id="thresholdText">{{ metrics.threshold }}</strong></span>
+              <span>Model: <strong>{{ metrics.model_terpilih }}</strong></span>
+            </div>
+            <div class="factors">
+              <h4>Faktor paling berpengaruh</h4>
+              <div id="factorsList"><div class="factor"><div class="factor-top"><span class="factor-name">Belum ada simulasi</span><span class="factor-val">-</span></div><div class="bar"><span style="width:0"></span></div></div></div>
+            </div>
+            <div class="disclaimer-box">Estimasi ini berbasis model statistik pada dataset terbatas (250 baris). Gunakan sebagai bahan pertimbangan, bukan jaminan keberhasilan usaha.</div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <div class="wave" aria-hidden="true"><svg viewBox="0 0 1440 72" preserveAspectRatio="none"><path fill="var(--sand)" d="M0,40 C120,16 240,8 360,24 C480,40 600,72 720,64 C840,56 960,16 1080,16 C1200,16 1320,40 1440,48 L1440,72 L0,72 Z"/></svg></div>
+
+    <section class="section section-sand" id="dataset">
+      <div class="container">
+        <p class="eyebrow">Dataset</p>
+        <h2 class="section-title">Data yang <em>melatih</em> model.</h2>
+        <p class="section-lead">Dataset prediksi keberhasilan UMKM dengan 12 fitur input dan 1 target biner. Semua statistik di bawah dibaca dari <code>metrics.json</code>.</p>
+        <div class="stats-grid">
+          <div class="stat"><div class="stat-num">{{ metrics.dataset_rows }}</div><div class="stat-label">Jumlah baris</div></div>
+          <div class="stat"><div class="stat-num">{{ metrics.feature_count }}</div><div class="stat-label">Jumlah fitur</div></div>
+          <div class="stat"><div class="stat-num">{{ metrics.positive_percent }}%</div><div class="stat-label">Kelas sukses</div></div>
+          <div class="stat"><div class="stat-num">{{ metrics.missing_count }}</div><div class="stat-label">Nilai kosong</div></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="wave" aria-hidden="true"><svg viewBox="0 0 1440 72" preserveAspectRatio="none"><path fill="var(--cream)" d="M0,48 C180,16 360,16 540,36 C720,56 900,72 1080,52 C1260,32 1360,20 1440,28 L1440,72 L0,72 Z"/></svg></div>
+
+    <section class="section" id="alur">
+      <div class="container">
+        <p class="eyebrow">Alur pengembangan</p>
+        <h2 class="section-title">Dari data ke <em>prediksi</em>.</h2>
+        <div class="flow">
+          <div class="step"><div class="step-circle">1</div><h3>Eksplorasi</h3><p>Memahami distribusi, missing value, dan pola target.</p></div>
+          <div class="step"><div class="step-circle">2</div><h3>Olah data</h3><p>Pipeline preprocessing tanpa data leakage.</p></div>
+          <div class="step"><div class="step-circle">3</div><h3>Latih</h3><p>Membandingkan 4 model dengan class weight.</p></div>
+          <div class="step"><div class="step-circle">4</div><h3>Evaluasi</h3><p>F1, recall, precision, ROC-AUC, PR-AUC.</p></div>
+          <div class="step"><div class="step-circle">5</div><h3>Prediksi</h3><p>Model disajikan lewat web Flask.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="wave" aria-hidden="true"><svg viewBox="0 0 1440 72" preserveAspectRatio="none"><path fill="var(--sand)" d="M0,24 C200,56 400,72 600,52 C800,32 1000,8 1200,24 C1320,34 1380,44 1440,40 L1440,72 L0,72 Z"/></svg></div>
+    <section class="section section-sand" id="model">
+      <div class="container">
+        <p class="eyebrow">Performa model</p>
+        <h2 class="section-title">Hasil <em>evaluasi</em> model.</h2>
+        <p class="section-lead">Empat model dibandingkan dengan Stratified 5-Fold CV pada data latih. Metrik utama difokuskan pada kelas positif (sukses).</p>
+        <div class="perf-grid">
+          <div>
+            <div class="card form-card">
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>Model</th><th>F1</th><th>Recall</th><th>Precision</th><th>ROC-AUC</th></tr></thead>
+                  <tbody>
+                    {% for m in metrics.model_comparison %}
+                    <tr class="{% if m.name == metrics.model_terpilih %}selected{% endif %}">
+                      <td>{{ m.name }}{% if m.name == metrics.model_terpilih %} <small>(terpilih)</small>{% endif %}</td>
+                      <td>{{ "%.4f"|format(m.f1) }}</td>
+                      <td>{{ "%.4f"|format(m.recall) }}</td>
+                      <td>{{ "%.4f"|format(m.precision) }}</td>
+                      <td>{{ "%.4f"|format(m.roc_auc) }}</td>
+                    </tr>
+                    {% endfor %}
+                  </tbody>
+                </table>
+              </div>
+              <p class="model-note">Model terpilih: <strong>{{ metrics.model_terpilih }}</strong> dengan threshold {{ metrics.threshold }}. PR-AUC: {{ metrics.pr_auc }}. CV F1: {{ metrics.mean_cv_f1 }} ± {{ metrics.std_cv_f1 }}.</p>
+            </div>
+          </div>
+          <div>
+            <div class="card chart-card">
+              <h3>Confusion matrix</h3>
+              <img src="/model-assets/{{ metrics.confusion_matrix_image }}" alt="Confusion matrix model terpilih" loading="lazy">
+            </div>
+            <div class="card chart-card">
+              <h3>ROC curve</h3>
+              <img src="/model-assets/{{ metrics.roc_curve_image }}" alt="ROC curve model terpilih" loading="lazy">
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="wave" aria-hidden="true"><svg viewBox="0 0 1440 72" preserveAspectRatio="none"><path fill="var(--terra)" d="M0,32 C180,64 360,64 540,40 C720,16 900,8 1080,28 C1260,48 1360,56 1440,44 L1440,72 L0,72 Z"/></svg></div>
+
+    <section class="section section-terra" id="penutup">
+      <div class="container closing-grid">
+        <div>
+          <p class="eyebrow">Penutup</p>
+          <h2 class="section-title">Dikerjakan oleh <em>Kelompok 6</em>.</h2>
+          <p class="section-lead">Proyek tugas Machine Learning untuk memprediksi keberhasilan UMKM berbasis data.</p>
+          <ul class="members">
+            <li>Anggota 1 - [Isi nama]</li>
+            <li>Anggota 2 - [Isi nama]</li>
+            <li>Anggota 3 - [Isi nama]</li>
+            <li>Anggota 4 - [Isi nama]</li>
+          </ul>
+        </div>
+        <div class="source-box">
+          <p class="eyebrow" style="color:rgba(255,247,239,.7)">Sumber dataset</p>
+          <p>Dataset UMKM (250 baris, 12 fitur) yang digunakan dalam proyek ini. Label encoding (Education 1-5, Owner_Gender 0/1) dicatat sebagai asumsi jika sumber tidak merinci.</p>
+          <p style="margin-top:12px"><a href="https://rama.unimal.ac.id/id/eprint/15121" target="_blank" rel="noopener noreferrer">Tesis UNIMAL / referensi dataset UMKM</a></p>
+          <p style="margin-top:8px;font-size:.85rem;color:rgba(255,247,239,.72)">Catatan: ganti link ini dengan sumber Kaggle/Mendeley/data pemerintah yang Anda gunakan.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <strong class="serif" style="font-size:1.3rem;color:#f6efdc">Verdeo UMKM</strong>
+        <div><small>Prediksi keberhasilan UMKM • Machine Learning • Kelompok 6</small></div>
+      </div>
+      <div><small>Disclaimer: estimasi statistik, bukan jaminan keberhasilan usaha.</small></div>
+    </div>
+  </footer>
+
+  <script>
+    const form = document.getElementById('predictForm');
+    const predictBtn = document.getElementById('predictBtn');
+    const resetBtn = document.getElementById('resetBtn');
+    const gaugeFg = document.getElementById('gaugeFg');
+    const gaugeText = document.getElementById('gaugeText');
+    const resultStatus = document.getElementById('resultStatus');
+    const resultDesc = document.getElementById('resultDesc');
+    const factorsList = document.getElementById('factorsList');
+    const CIRC = 552.92;
+    const FIELDS = ['Age','Industry_Experience','Initial_Capital','Financial_Record_Keeping','Internet_Usage','Business_Plan','Marketing_Effort','Partnership','Parent_Business_Experience','Owner_Gender','Professional_Advice','Education'];
+
+    function setGauge(prob) {
+      const p = Math.max(0, Math.min(100, prob));
+      gaugeFg.style.strokeDashoffset = String(CIRC - (p / 100) * CIRC);
+      gaugeFg.style.stroke = p >= ({{ metrics.threshold }} * 100) ? 'var(--olive)' : 'var(--terra)';
+      gaugeText.textContent = Math.round(p) + '%';
+    }
+
+    function factorLabel(name) {
+      const map = {
+        Business_Plan:'Rencana bisnis', Financial_Record_Keeping:'Pencatatan keuangan',
+        Initial_Capital:'Modal awal', Internet_Usage:'Penggunaan internet', Partnership:'Kemitraan'
+      };
+      return map[name] || name;
+    }
+
+    function renderFactors(factors) {
+      if (!factors || !factors.length) {
+        factorsList.innerHTML = '<div class="factor"><div class="factor-top"><span class="factor-name">Tidak ada faktor simulasi</span><span class="factor-val">-</span></div><div class="bar"><span style="width:0"></span></div></div>';
+        return;
+      }
+      factorsList.innerHTML = factors.map(f => {
+        const raw = parseFloat(String(f.value).replace('%','').replace('+',''));
+        const abs = Math.min(100, Math.abs(raw));
+        const neg = raw < 0;
+        return `<div class="factor">
+          <div class="factor-top"><span class="factor-name">${factorLabel(f.name)}</span><span class="factor-val">${f.value}</span></div>
+          <div class="bar"><span class="${neg ? 'neg' : ''}" style="width:${abs}%"></span></div>
+        </div>`;
+      }).join('');
+    }
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const payload = {};
+      for (const f of FIELDS) {
+        const el = document.getElementById(f);
+        if (!el || el.value === '') { alert('Mohon isi semua field.'); return; }
+        payload[f] = Number(el.value);
+      }
+      predictBtn.disabled = true;
+      predictBtn.textContent = 'Menghitung...';
+      try {
+        const res = await fetch('/predict', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(payload)});
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'Gagal memprediksi');
+        const prob = Number(data.probability || 0);
+        setGauge(prob);
+        const good = data.label === 'Sukses';
+        resultStatus.textContent = good ? 'Berpotensi sukses' : 'Kurang berpotensi sukses';
+        resultStatus.className = 'result-status ' + (good ? 'good' : 'bad');
+        resultDesc.textContent = good
+          ? `Model memperkirakan peluang keberhasilan sekitar ${Math.round(prob)}%. Pertahankan faktor pendukung dan tingkatkan faktor yang masih lemah.`
+          : `Model memperkirakan peluang keberhasilan sekitar ${Math.round(prob)}%. Fokus pada faktor dengan dampak terbesar untuk meningkatkan peluang.`;
+        renderFactors(data.factors || []);
+      } catch (err) {
+        alert(err.message || 'Terjadi kesalahan saat prediksi.');
+      } finally {
+        predictBtn.disabled = false;
+        predictBtn.textContent = 'Hitung prediksi';
+      }
+    });
+
+    resetBtn.addEventListener('click', () => {
+      form.reset();
+      setGauge(0);
+      resultStatus.textContent = 'Belum dihitung';
+      resultStatus.className = 'result-status';
+      resultDesc.textContent = 'Isi formulir dan tekan "Hitung prediksi" untuk melihat estimasi model.';
+      renderFactors([]);
+    });
+
+    // Theme toggle
+    const themeToggle = document.getElementById('themeToggle');
+    const saved = localStorage.getItem('theme');
+    if (saved) document.documentElement.setAttribute('data-theme', saved);
+    themeToggle.addEventListener('click', () => {
+      const current = document.documentElement.getAttribute('data-theme');
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      const next = current ? (current === 'dark' ? 'light' : 'dark') : (prefersDark ? 'light' : 'dark');
+      document.documentElement.setAttribute('data-theme', next);
+      localStorage.setItem('theme', next);
+    });
+  </script>
+</body>
+</html>
